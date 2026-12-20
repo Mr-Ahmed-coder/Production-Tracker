@@ -7,6 +7,7 @@ import {
   NotebookPen,
   Target,
   Sprout,
+  Dumbbell,
   Timer,
   ChartNoAxesCombined,
   Settings,
@@ -51,6 +52,7 @@ import { ExportCard } from "./productivity/ExportCard";
 import { hours } from "./productivity/format";
 import { StudyMomentumIcon } from "./components/BrandLogo";
 import { CalendarPage } from "./modules/CalendarPage";
+import { GymPage } from "./gym/GymPage";
 import { ThemeSettingsRow, ThemeToggle } from "./theme/ThemeToggle";
 const navigation = [
   { path: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -59,6 +61,7 @@ const navigation = [
   { path: "/notes", label: "Notes", icon: NotebookPen },
   { path: "/goals", label: "Goals", icon: Target },
   { path: "/habits", label: "Habits", icon: Sprout },
+  { path: "/gym", label: "Gym Tracker", icon: Dumbbell },
   { path: "/focus", label: "Focus Timer", icon: Timer },
   { path: "/analytics", label: "Analytics", icon: ChartNoAxesCombined },
   { path: "/insights", label: "Insights", icon: Sparkles },
@@ -631,6 +634,7 @@ export default function App() {
               element={<CalendarPage revision={calendarRevision} />}
             />
             <Route path="/habits" element={<HabitsPage store={habits} />} />
+            <Route path="/gym" element={<GymPage />} />
             <Route
               path="/notes"
               element={

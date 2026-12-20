@@ -15,6 +15,7 @@ import { productivityRouter } from "./routes/productivity.js";
 import { calendarRouter } from "./routes/calendar.js";
 import { recurringTaskRouter } from "./routes/recurringTasks.js";
 import { notificationRouter, emailActionRouter } from "./routes/notifications.js";
+import { gymRouter } from "./routes/gym.js";
 export const app = express();
 app.set("trust proxy", 1);
 app.disable("x-powered-by");
@@ -134,6 +135,7 @@ app.use("/api/goals", requireAuth, goalRouter);
 app.use("/api/habits", requireAuth, habitRouter);
 app.use("/api/focus", requireAuth, focusRouter);
 app.use("/api/productivity", requireAuth, productivityRouter);
+app.use("/api/gym", requireAuth, gymRouter);
 app.use("/api", (_req, res) =>
   res.status(404).json({ error: "Route not found" }),
 );

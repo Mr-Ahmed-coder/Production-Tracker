@@ -4207,3 +4207,365 @@ dialog .primary-button {
     right: max(12px, env(safe-area-inset-right, 0px));
   }
 }
+
+/* ==========================================================================
+   Gym Tracker Module (Theme-variable & mobile responsive)
+   ========================================================================== */
+.gym-module {
+  display: grid;
+  gap: 14px;
+}
+.gym-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gym-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: var(--surface-glass);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.gym-tab:hover {
+  background: var(--surface-muted-hover);
+  color: var(--text);
+}
+.gym-tab.active {
+  background: var(--active-bg);
+  color: var(--active-text);
+  border-color: transparent;
+}
+.gym-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.gym-side-col {
+  display: grid;
+  gap: 14px;
+}
+.gym-date-input,
+.gym-module input[type="text"],
+.gym-module input[type="number"],
+.gym-module input[type="date"],
+.gym-module select,
+.gym-module textarea {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--text);
+  padding: 9px 11px;
+  font: inherit;
+  min-width: 0;
+}
+.gym-logger-body {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+.gym-logger-meta {
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr;
+  gap: 12px;
+}
+.gym-logger-meta label,
+.gym-prefs-grid label,
+.gym-notes-label,
+.gym-weight-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.gym-logger-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.gym-sm-btn {
+  padding: 8px 13px;
+  font-size: 11px;
+}
+.gym-exercises-list {
+  display: grid;
+  gap: 12px;
+}
+.gym-exercise-card {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  display: grid;
+  gap: 10px;
+}
+.gym-exercise-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gym-ex-title strong {
+  font-size: 13px;
+  color: var(--text);
+}
+.gym-sets-grid {
+  display: grid;
+  gap: 6px;
+}
+.gym-sets-header,
+.gym-set-row {
+  display: grid;
+  grid-template-columns: 34px 1fr 1fr 44px 28px;
+  gap: 8px;
+  align-items: center;
+}
+.gym-sets-header {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.gym-set-num {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+.gym-set-row input[type="number"] {
+  width: 100%;
+  padding: 7px 8px;
+  font-size: 12px;
+}
+.gym-set-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-progress);
+  justify-self: center;
+}
+.gym-set-del {
+  background: transparent;
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border-radius: 6px;
+}
+.gym-set-del:hover {
+  background: var(--surface-muted-hover);
+  color: var(--status-high-fg);
+}
+.gym-add-set {
+  margin-top: 2px;
+  font-size: 12px;
+}
+.gym-add-exercise {
+  display: flex;
+  gap: 8px;
+}
+.gym-add-exercise input {
+  flex: 1;
+}
+.gym-logger-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.gym-logger-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.gym-prefs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.gym-planner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.gym-plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface-soft);
+}
+.gym-plan-card.is-rest {
+  background: var(--surface-outside);
+}
+.gym-plan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-muted);
+}
+.gym-plan-card h3 {
+  font-size: 15px;
+  color: var(--text);
+}
+.gym-plan-ex-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.gym-plan-ex-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gym-plan-ex-list small {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.gym-plan-card .secondary-button {
+  margin-top: auto;
+}
+.gym-plan-editor {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 14px;
+}
+.gym-rest-toggle {
+  align-self: end;
+  padding-bottom: 10px;
+}
+.gym-plan-ex-editor {
+  display: grid;
+  gap: 8px;
+}
+.gym-plan-ex-row {
+  display: grid;
+  grid-template-columns: 1.8fr 72px 72px 84px 36px;
+  gap: 8px;
+  align-items: center;
+}
+.gym-cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.gym-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 14px;
+}
+.gym-cal-blank {
+  min-height: 70px;
+}
+.gym-cal-cell {
+  min-height: 76px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.gym-cal-cell:hover {
+  border-color: var(--accent-border);
+}
+.gym-cal-cell.is-done {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-fg-strong);
+}
+.gym-cal-cell.is-rest {
+  background: var(--surface-outside);
+  color: var(--text-muted);
+}
+.gym-cal-cell.is-today {
+  box-shadow: inset 0 0 0 1px var(--accent-bar);
+}
+.gym-cal-num {
+  font-size: 12px;
+  font-weight: 600;
+}
+.gym-cal-label {
+  font-size: 10px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.gym-weight-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.gym-weight-list,
+.gym-history-list {
+  margin-top: 12px;
+}
+.gym-list-row {
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.gym-history-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gym-ex-link {
+  background: transparent;
+  color: var(--accent-fg);
+  padding: 0;
+  font-weight: 500;
+  text-align: left;
+}
+.gym-ex-link:hover {
+  text-decoration: underline;
+}
+@media (max-width: 900px) {
+  .gym-split-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .gym-logger-meta,
+  .gym-prefs-grid {
+    grid-template-columns: 1fr;
+  }
+  .gym-plan-ex-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gym-cal-cell {
+    min-height: 58px;
+    padding: 5px;
+  }
+  .gym-cal-label {
+    font-size: 9px;
+  }
+  .gym-add-exercise {
+    flex-direction: column;
+  }
+}
