@@ -19,6 +19,41 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
     <title>StudyMomentum · Focus Today. Grow Every Day.</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("prodtrack.theme");
+          var pref =
+            saved === "light" || saved === "dark" || saved === "system"
+              ? saved
+              : "system";
+          var dark =
+            pref === "dark" ||
+            (pref === "system" &&
+              window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          var theme = dark ? "dark" : "light";
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.dataset.themePreference = pref;
+          document.documentElement.style.colorScheme = theme;
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeMeta) {
+            themeMeta.setAttribute("content", dark ? "#141714" : "#eff1e7");
+          }
+          var statusMeta = document.querySelector(
+            'meta[name="apple-mobile-web-app-status-bar-style"]',
+          );
+          if (statusMeta) {
+            statusMeta.setAttribute(
+              "content",
+              dark ? "black-translucent" : "default",
+            );
+          }
+        } catch (e) {
+          /* Ignore storage errors and keep default light styles. */
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

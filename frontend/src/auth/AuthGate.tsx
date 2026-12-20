@@ -15,6 +15,7 @@ import { AuthIllustration } from "./AuthIllustration";
 import { StudyMomentumWordmark } from "../components/BrandLogo";
 import App from "../App";
 import { UnsubscribePage } from "../notifications/UnsubscribePage";
+import { ThemeToggle } from "../theme/ThemeToggle";
 
 export function AuthGate() {
   const auth = useAuth();
@@ -33,6 +34,9 @@ export function AuthGate() {
   if (auth.loading) {
     return (
       <main className="auth-viewport">
+        <div className="auth-theme-toggle">
+          <ThemeToggle />
+        </div>
         <div className="auth-device-frame auth-status-frame">
           <section className="auth-status-card" role="status">
             <div className="auth-status-spinner" aria-hidden="true" />
@@ -51,6 +55,9 @@ export function AuthGate() {
   if (auth.error) {
     return (
       <main className="auth-viewport">
+        <div className="auth-theme-toggle">
+          <ThemeToggle />
+        </div>
         <div className="auth-device-frame auth-status-frame">
           <section className="auth-status-card">
             <h2>Let’s reconnect.</h2>
@@ -126,6 +133,9 @@ function AuthPage() {
 
   return (
     <main className="auth-viewport">
+      <div className="auth-theme-toggle">
+        <ThemeToggle />
+      </div>
       <div className="auth-device-frame">
         <div className="auth-split-layout">
           {/* Left Panel: Visual Experience */}

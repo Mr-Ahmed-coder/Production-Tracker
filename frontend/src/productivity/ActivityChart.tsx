@@ -17,16 +17,20 @@ export function ActivityChart({
 }) {
   const series =
     kind === "focus"
-      ? [["focusHours", "Focus hours", "#c3e73e"]]
+      ? [["focusHours", "Focus hours", "var(--chart-accent)"]]
       : kind === "tasks"
         ? [
-            ["planned", "Tasks planned / due", "#e2e5d8"],
-            ["plannedCompleted", "Planned / due tasks completed", "#c3e73e"],
-            ["tasksCompleted", "Completed on date", "#576b43"],
+            ["planned", "Tasks planned / due", "var(--chart-track)"],
+            [
+              "plannedCompleted",
+              "Planned / due tasks completed",
+              "var(--chart-accent)",
+            ],
+            ["tasksCompleted", "Completed on date", "var(--chart-secondary)"],
           ]
         : [
-            ["habitsScheduled", "Habits scheduled", "#e2e5d8"],
-            ["habitsCompleted", "Habits completed", "#c3e73e"],
+            ["habitsScheduled", "Habits scheduled", "var(--chart-track)"],
+            ["habitsCompleted", "Habits completed", "var(--chart-accent)"],
           ];
   return (
     <>
@@ -39,20 +43,33 @@ export function ActivityChart({
             <XAxis
               dataKey="date"
               tickFormatter={(v) => String(v).slice(5)}
-              tick={{ fontSize: 10 }}
+              tick={{ fill: "var(--chart-axis)", fontSize: 10 }}
               axisLine={false}
               tickLine={false}
             />
             <YAxis
               allowDecimals={kind === "focus"}
-              tick={{ fontSize: 10 }}
+              tick={{ fill: "var(--chart-axis)", fontSize: 10 }}
               axisLine={false}
               tickLine={false}
             />
             <Tooltip
-              contentStyle={{ borderRadius: 12, border: "1px solid #e2e4da" }}
+              cursor={{ fill: "var(--chart-cursor)" }}
+              contentStyle={{
+                borderRadius: 12,
+                background: "var(--surface-solid)",
+                border: "1px solid var(--border)",
+                color: "var(--text)",
+              }}
+              labelStyle={{ color: "var(--text)" }}
+              itemStyle={{ color: "var(--text-secondary)" }}
             />
-            <Legend wrapperStyle={{ fontSize: 11 }} />
+            <Legend
+              wrapperStyle={{
+                fontSize: 11,
+                color: "var(--text-secondary)",
+              }}
+            />
             {series.map(([key, name, color]) => (
               <Bar
                 key={key}

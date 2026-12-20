@@ -37,7 +37,7 @@ export function HabitProgressChart({ habit }: { habit: Habit }) {
                   dataKey="start"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: "#818b71", fontSize: 10 }}
+                  tick={{ fill: "var(--chart-axis)", fontSize: 10 }}
                   tickFormatter={(v) =>
                     new Date(String(v) + "T12:00:00Z").toLocaleDateString(
                       undefined,
@@ -50,20 +50,31 @@ export function HabitProgressChart({ habit }: { habit: Habit }) {
                   domain={[0, 7]}
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: "#818b71", fontSize: 10 }}
+                  tick={{ fill: "var(--chart-axis)", fontSize: 10 }}
                 />
                 <Tooltip
+                  cursor={{ fill: "var(--chart-cursor)" }}
                   labelFormatter={(v) => "Week of " + dateLabel(String(v))}
                   contentStyle={{
                     borderRadius: 12,
-                    border: "1px solid #e2e8d6",
+                    background: "var(--surface-solid)",
+                    border: "1px solid var(--border)",
+                    color: "var(--text)",
+                  }}
+                  labelStyle={{ color: "var(--text)" }}
+                  itemStyle={{ color: "var(--text-secondary)" }}
+                />
+                <Legend
+                  wrapperStyle={{
+                    fontSize: 11,
+                    paddingTop: 12,
+                    color: "var(--text-secondary)",
                   }}
                 />
-                <Legend wrapperStyle={{ fontSize: 11, paddingTop: 12 }} />
                 <Bar
                   dataKey="scheduled"
                   name="Scheduled through today"
-                  fill="#dce3ce"
+                  fill="var(--chart-track)"
                   radius={[4, 4, 0, 0]}
                   maxBarSize={22}
                   isAnimationActive={false}
@@ -71,7 +82,7 @@ export function HabitProgressChart({ habit }: { habit: Habit }) {
                 <Bar
                   dataKey="completed"
                   name="Completed"
-                  fill="#caed45"
+                  fill="var(--chart-accent-bright)"
                   radius={[4, 4, 0, 0]}
                   maxBarSize={22}
                   isAnimationActive={false}

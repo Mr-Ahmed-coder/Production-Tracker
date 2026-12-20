@@ -51,6 +51,7 @@ import { ExportCard } from "./productivity/ExportCard";
 import { hours } from "./productivity/format";
 import { StudyMomentumIcon } from "./components/BrandLogo";
 import { CalendarPage } from "./modules/CalendarPage";
+import { ThemeSettingsRow, ThemeToggle } from "./theme/ThemeToggle";
 const navigation = [
   { path: "/", label: "Dashboard", icon: LayoutDashboard },
   { path: "/calendar", label: "Calendar", icon: CalendarDays },
@@ -218,6 +219,7 @@ export default function App() {
             <span className="demo-badge">
               <i /> Signed in
             </span>
+            <ThemeToggle onOpen={() => setPanel(null)} />
             <button
               className="icon-button notification-button"
               aria-label="Notifications"
@@ -662,6 +664,7 @@ export default function App() {
                     title="Your workspace"
                     detail="StudyMomentum · your personal account"
                   />
+                  <ThemeSettingsRow />
                   <div className="setting-row">
                     <div>
                       <strong>Task storage</strong>

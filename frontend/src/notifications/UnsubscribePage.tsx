@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, messageOf } from "../lib/api";
+import { ThemeToggle } from "../theme/ThemeToggle";
 export function UnsubscribePage() {
   const [token] = useState(
     () => new URLSearchParams(window.location.hash.slice(1)).get("token") || "",
@@ -32,6 +33,9 @@ export function UnsubscribePage() {
   }
   return (
     <main className="auth-viewport">
+      <div className="auth-theme-toggle">
+        <ThemeToggle />
+      </div>
       <div className="auth-device-frame auth-status-frame">
         <section className="auth-status-card">
           <span className="eyebrow">StudyMomentum</span>
